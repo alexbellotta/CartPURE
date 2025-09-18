@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <div th:fragment="navbar" class="navbar">
+        	<div class="navlink-container">
+           		<a th:href="@{/home}">Home</a>
+           	</div>
+           	<div class="navlink-container">
+           		<a th:href="@{/orders}">Orders</a>
+           	</div>
+           	<div class="navlink-container">
+           		<a th:href="@{/cart}">Cart</a>
+           	</div>
+		   	<div class="searchForm">
+		      <form action="#" th:action="@{/results}" method="GET">
+		          <input type="text" placeholder="Search..." name="queryString" class="search" required />
+		      </form>
+		    </div>   
+           	<form th:action="@{/logout}"  method="POST">
+               <input type="submit" value="Log out" class="logout-button">
+           	</form>
+        </div>
+    </body>
+</html>

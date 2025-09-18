@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Risultati</title>
+        <link rel="stylesheet" type="text/css" media="all"
+              href="../css/style.css" th:href="@{/css/style.css}" />
+    </head>
+    <body>
+        <div th:insert="@{menu/menu.html} :: navbar (products = ${products})"></div>
+        <div>
+        <div class="title-container">
+           <h2 th:if="${results.isEmpty()}">No products found...</h2>
+           <h2 th:if="${!results.isEmpty()}">Results:</h2>
+        </div>
+            <div class="results">
+                <ul class="listview">
+                    <li class="listview-row" th:if="${!results.isEmpty()}" th:each="result : ${results}">
+                        <form th:action="@{${openedProducts.keySet().contains(result.firstItem.id) ? '/results' : '/view'}}" th:method="${openedProducts.keySet().contains(result.firstItem.id) ? 'GET' : 'POST'}">
+                            <!-- Hidden field for the queryString parameter-->
+                            <input type="hidden" name="queryString" th:value="${queryString}" />
+                            <!-- Hidden field for opened products id -->
+                            <input type="hidden" name="opened" th:each="id : ${openedProducts.keySet()}" th:if="${!id.equals(result.firstItem.id)}" th:value="${id}"/>
+                            <!-- If not opened has a hidden field "viewedFromUser" that contains the id to send to View servlet-->
+                            <input type="hidden" name="viewedFromUser" th:value="${result.firstItem.id}" th:if="${!openedProducts.keySet().contains(result.firstItem.id)}" />
+                            <input class="listview-row-title" type="submit" th:value="${result.firstItem.id + ' - ' + result.firstItem.name + ': ' + #numbers.formatDecimal(result.secondItem, 1, 'COMMA', 2, 'POINT') + ' €'}">
+                        </form>
+                        <!-- If opened, details are shown -->
+                        <div th:if="${openedProducts.keySet().contains(result.firstItem.id)}">  
+                            <img th:src="${result.firstItem.photo}" alt="image" class="details-image"/>
+                            <p class="details-titles" th:text="${result.firstItem.name}"></p>
+                            <p class="details-titles" th:text="${result.firstItem.description}"></p>
+                            <p class="details-titles" th:text="${result.firstItem.category}"></p>
+	                        <h3 class="details-titles" >Sellers</h3>
+	                        <table>
+	                           <thead>
+	                               <tr>
+	                                   <th>Name</th>
+	                                   <th>Rating</th>
+	                                   <th>Price (Discuounted)</th>
+	                                   <th>Discount</th>
+	                                   <th>Shipment policies</th>
+	                                   <th>Free shipping</th>
+	                                   <th>Alreay in cart</th>
+	                                   <th></th>
+	                               </tr>
+	                           </thead>
+	                           <tbody>
+	                               <tr th:each="seller_price : ${openedProducts.get(result.firstItem.id)}">
+	                                   <td th:text="${seller_price.getKey().name}"></td>
+	                                   <td th:text="${seller_price.getKey().rating + ' / 5.0'}"></td>
+	                                   <td th:text="${#numbers.formatDecimal( seller_price.getValue(), 1, 'COMMA', 2, 'POINT' ) + ' €'}"></td>
+	                                   <td th:text="${#numbers.formatPercent( productDAO.getDiscount(result.firstItem.id, seller_price.getKey().id), 1, 2 )}"></td>
+	                                   <td>
+	                                       <ul>
+	                                           <li th:each="policy : ${seller_price.getKey().shipmentPolicy}" th:text = "${policy.max == null} ? ${'From ' + policy.min + ': ' + #numbers.formatDecimal(policy.price, 1, 'COMMA', 2, 'POINT')  + ' €'} : ${policy.min + '-' + policy.max + ' items ' + #numbers.formatDecimal(policy.price, 1, 'COMMA', 2, 'POINT') + ' €'}"></li>
+	                                       </ul>
+	                                   </td>
+	                                   <td th:text="${seller_price.getKey().freeShipping != null} ? ${#numbers.formatDecimal(seller_price.getKey().freeShipping, 1, 'COMMA', 2, 'POINT') + ' €'} : ${'No free shipping policy.'}"></td>
+	                                   <td th:with="info = ${cartDAO.getSellerInfo(seller_price.getKey().id)}" th:text="${info.firstItem > 0} ? ${info.firstItem + ' items in cart, value: ' + #numbers.formatDecimal(info.secondItem, 1, 'COMMA', 2, 'POINT') + ' € '} : ${'No products in cart.'}"></td>
+	                                   <td>
+	                                       <form th:action="@{/cart}" method="POST">
+	                                           <input type="number" min="0" value="0" name="quantity" class="input-quantity"/>
+	                                           <input type="hidden" th:value="${result.firstItem.id}" name="productId" />
+	                                           <input type="hidden" th:value="${seller_price.getKey().id}" name="sellerId" />
+	                                           <input type="submit" value="Add To Cart" class="add-button"/>
+	                                        </form>
+	                                   </td>
+	                               </tr>
+	                           </tbody>
+	                       </table>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>

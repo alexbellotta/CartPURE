@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  
+}
+
+body{
+	font-family: 'Roboto', sans-serif;
+}
+
+/***************************Navigation bar************************/
+.navbar{
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    row-gap: 10px;
+    background-color: #4A4E67;
+    padding: 0;
+    height: 3.5rem;
+}
+
+.navlink-container{
+	height: max-content;
+}
+
+.navlink-container:hover{
+	border: 2px solid white;
+}
+
+.navbar a{
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.navbar form {
+    margin-left: auto;
+    padding: 14px 16px;
+}
+
+.search{
+	width: 200px;
+    height: 28px;
+	border-radius:30px;
+	padding: 15px;
+	border-style: none;
+}
+
+.logout-button{
+	color: white;
+	border-radius: 5px;
+	background-color: #f08804;
+	width: 80px;
+	height: 35px;
+	border-style: none;
+}
+
+.logout-button:hover{
+	background-color: #f00404;
+	cursor: pointer;
+}
+
+/***************************End Navigation bar************************/
+
+
+/*******************************Cards***************************/
+.card-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-content: center;
+    margin-top:30px;
+}
+
+.card {
+	width: 250px;
+	height: 300px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    box-shadow: 0 15px 25px rgba(0,0,0,.6);
+    border-radius: .25rem;
+    padding: 1px;
+}
+
+.card-image{
+	width: 210px;
+	height: 210px;
+	margin: auto;
+	border-bottom: 1px solid black;
+}
+
+.image{
+	width: 200px;
+	height: 200px;
+}
+
+.card-description{
+	display: flex;
+	width: 250px;
+	height: 50px;
+}
+
+.description{
+	margin: auto;
+	font-weight: bold;
+}
+
+/***************************End Cards***************************/
+
+/****************************Cart Page***************************/
+.order-button{
+	color: white;
+	border-radius: 5px;
+	background-color: #6f61ff;
+	width: 80px;
+	height: 35px;
+	border-style: none;
+}
+
+.order-button:hover{
+	background-color: #282263;
+	
+}
+
+/****************************End Cart Page***********************/
+
+/****************************Orders Page***************************/
+.orders-text{
+	margin-top: 5px;
+	margin-bottom: 5px;
+}
+/****************************End Orders Page***********************/
+
+/****************************General Table***************************/
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td, th {
+    text-align: left;
+    padding: 8px;
+}
+
+.column{
+    float: left;
+    width: 50%;
+    padding:10px;
+}
+
+.row:after{
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.listview-row-title, .listview-row-title:focus, .listview-row-title:active{
+    border: none;
+    background:none;
+    outline: none;
+    cursor: pointer;
+    font-size: medium;
+}
+
+
+.listview {
+    list-style-type: none;
+    border-radius: 5px;
+    margin: 10px;
+}
+
+.listview-row {
+    padding: 14px 16px;
+    margin: 20px;
+    border-radius: 5px;
+    background-color: lightblue;
+}
+
+.listview-row img{
+    width: 150px;
+	height: 150px;
+}
+
+.order-heading {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-table th, .order-heading td{
+    width: 25%;
+}
+
+/****************************End General Table***************************/
+.title-container{
+	display: flex;
+	padding: 15px 0 15px 15px;
+}
+
+li{
+	list-style-type: none;
+}
+
+.input-quantity{
+	width: 100px;
+    height: 28px;
+	border-radius:30px;
+	padding: 15px;
+	border-style: none;
+	margin-right: 10px;
+	text-align:center;
+}
+
+.add-button{
+	color: white;
+	border-radius: 5px;
+	background-color: #6f61ff;
+	width: 80px;
+	height: 35px;
+	border-style: none;
+	margin-left: 15px;
+}
+
+.add-button:hover{
+	background-color: #282263;
+}
+
+.details-image{
+	width: 230px;
+	height: 230px;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+
+.details-titles{
+	margin-top: 10px;
+	margin-bottom: 10px;
+}

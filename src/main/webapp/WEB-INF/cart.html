@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Cart</title>
+        <link rel="stylesheet" type="text/css" media="all" href="../css/style.css" th:href="@{/css/style.css}" />
+    </head>
+    <body>
+	    <div th:insert="@{menu/menu.html} :: navbar"></div>
+	    <div>
+	    	<div class="title-container">
+		    	<h2 th:if="${cart.isEmpty()}">No products in cart...</h2>
+		        <h2 th:if="${!cart.isEmpty()}">Your cart</h2>
+		    </div>
+	        <ul class="listview" th:if="${!cart.isEmpty()}">
+	            <li class="listview-row" th:each=" entryCart : ${cart.entrySet()}" th:if="${entryCart.getValue() != null && !entryCart.getValue().isEmpty()}" th:with="seller = ${sellerDAO.getSeller(entryCart.getKey())}">
+	                <div class="order-heading">
+	                    <h3 th:text="${seller.name}"></h3>
+	                    <form th:action="@{/orders}" method="POST">
+	                        <input class="order-button" type="submit" value="Order"/>
+	                        <input type="hidden" name="sellerId" th:value="${seller.id}"/>
+	                    </form>
+	                </div>
+	                <br/>
+	                <table class="order-table">
+	                    <thead>
+	                        <tr>
+	                            <th>Product</th>
+	                            <th>Quantity</th>
+	                            <th>Price</th>
+	                            <th>Total</th>
+	                        </tr>
+	                    </thead>
+	                    <tbody>
+	                        <tr th:each=" entryProduct : ${entryCart.getValue().entrySet()}" th:with=" product = ${productDAO.getProduct(entryProduct.getKey())}">
+	                            <td th:text="${product.name}"></td>
+	                            <td th:text="${entryProduct.getValue()}"></td>
+	                            <td th:text="${#numbers.formatDecimal(productDAO.getDiscountedPrice(product.id,seller.id), 1, 'COMMA', 2, 'POINT') + ' €'}"></td>
+	                            <td th:text="${entryProduct.getValue()}*${#numbers.formatDecimal(productDAO.getDiscountedPrice(product.id,seller.id), 1, 'COMMA', 2, 'POINT')}+ ' €'"></td>
+	                        </tr>
+	                    </tbody>
+	                </table>   
+	            </li>
+	        </ul> 
+	    </div>
+    </body>
+</html>

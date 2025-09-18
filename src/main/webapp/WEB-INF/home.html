@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Home</title>
+        <link rel="stylesheet" type="text/css" media="all" href="../css/style.css" th:href="@{/css/style.css}"/>
+    </head>
+    <body>
+	    <div th:insert="@{menu/menuhome.html} :: navbar"></div>
+	    <div class="title-container">
+		    <h2 th:if="${products.isEmpty()}">No such product in the database...</h2>
+		    <h2 th:if="${!products.isEmpty()}">You have seen recently:</h2><br/>
+		</div>
+	    <div class="card-container">
+	        <div class="card" th:if="${!products.isEmpty()}" th:each="product : ${products}">
+	        	<div class="card-image">
+	            	<img class="image" th:src="${product.photo}"/>
+	            </div>
+	            <div class="card-description">
+	                <p class="description" th:text="${product.name}"></p>
+	            </div>
+	        </div>
+	    </div>
+    </body>
+</html>

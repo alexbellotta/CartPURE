@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+	    <meta charset="UTF-8">
+	    <title>Login Page</title>
+	    <link rel="stylesheet" type="text/css" media="all" href="../css/login.css" th:href="@{/css/login.css}" />
+	</head>
+	<body>
+	    <form action="#" method="POST" class="login-box">
+	    <h2>Login</h2>
+	    	<p th:unless="${error == null}" th:text="${error == true} ? 'Wrong username or password.' : ''" style="color: red"></p>
+		    <div class="user-box">
+		        <label for="email"> Email:</label><br>
+		        <input type="text" id="email" name="email" required><br>
+			</div>
+			<div class="user-box">
+		        <label for="password">Password: </label><br>
+		        <input type="password" id="password" name="password" required><br><br>
+		    </div>
+		    <div class="confirm-button-container">
+	        	<input type="Submit" value="Login" class="confirm-button">
+	        </div>
+	    </form>
+	</body>
+</html>

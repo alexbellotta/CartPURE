@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Orders</title>
+        <link rel="stylesheet" type="text/css" media="all" href="../css/style.css" th:href="@{/css/style.css}" />
+    </head>
+    <body>
+        <div th:insert="@{menu/menu.html} :: navbar"></div>
+        <div>
+        	<div class="title-container">
+	            <h2 th:if="${orders.isEmpty()}">You haven't placed an order yet...</h2>
+	            <h2 th:if="${!orders.isEmpty()}">Orders' history:</h2>
+	        </div>
+            <ul class="listview">
+                <li class="listview-row" th:if="${!orders.isEmpty()}" th:each="order : ${orders}">
+                   <h3 class="orders-text" th:text="${'Order code: ' + order.id}"></h3>
+                   <p class="orders-text" th:text="${'Seller: ' + order.sellerName}"></p>
+                   <p class="orders-text" th:if="${order.shipmentDate != null}" th:text="${'Shipment date: ' + order.shipmentDate.toString()}"></p>
+                   <p class="orders-text" th:if="${order.shipmentDate == null}" th:text="${'Not shipped.'}"></p>
+
+                   <p class="orders-text" th:text="${'Shipment address: ' + order.shipmentAddress}"></p>
+                   <p class="orders-text" th:text="${'Order total (without shipment costs): ' + #numbers.formatDecimal(order.total, 1, 'COMMA', 2, 'POINT') + ' €'}"></p>
+                   <p class="orders-text" th:text="${'Shipment costs: ' + #numbers.formatDecimal(order.shipmentCosts, 1, 'COMMA', 2, 'POINT') + ' €'}"></p>
+                   <h3 class="orders-text">Products</h3>
+                   <table>
+                       <thead>
+                           <tr>
+                               <th>Name</th>
+                               <th>Price per item</th>
+                               <th>Quantity</th>
+                           </tr>
+                       </thead>
+                       <tbody>
+                           <tr th:each="detail : ${order.detail}">
+                               <td th:text="${productDAO.getProduct(detail.productId).name}"></td>
+                               <td th:text="${#numbers.formatDecimal(detail.productPrice, 1, 'COMMA', 2, 'POINT') + ' €'}"></td>
+                               <td th:text="${detail.quantity}"></td>
+                           </tr>
+                       </tbody>
+                   </table>
+                </li>
+            </ul>
+        </div>
+    </body>
+</html>
